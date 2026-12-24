@@ -1,0 +1,94 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Session_Id": "95ebcda7-f529-4147-8242-3957d1b5867f",
+  "Project_Name": "Canvas_Flow",
+  "Project_Modified_Date": "2026-12-24",
+  "Project_Description": "Canvas Flow Application - Built on Canvas Core Framework and Canvas_Flow Extension.",
+  "Schema_Version": "1.8.0",
+  "Project_Version": "1.2.0",
+  "Package_Version": 122,
+  "Project_GUID": "GUID_PLACEHOLDER",
+  "Versioned_UUID": "235484d7-8358-45da-bd52-2fa8fc1c9fc9",
+  "Is_Registered": false,
+  "Type": "app",
+  "Status": "Active",
+  "Project_Type": "Standalone_Tool",
+  "Records_Type": [
+    "RootPackage"
+  ],
+  "Fields": [
+    {
+      "name": "Project_Name",
+      "type": "string",
+      "field_uuid": "77777777-0001-4000-8000-000000000105"
+    },
+    {
+      "name": "Project_Version",
+      "type": "string",
+      "field_uuid": "77777777-0002-4000-8000-000000000105"
+    },
+    {
+      "name": "Package_Version",
+      "type": "string",
+      "field_uuid": "77777777-0003-4000-8000-000000000105"
+    },
+    {
+      "name": "Project_Root_Path",
+      "type": "string",
+      "field_uuid": "77777777-0004-4000-8000-000000000105"
+    },
+    {
+      "name": "Project_GUID",
+      "type": "string",
+      "field_uuid": "77777777-0005-4000-8000-000000000105"
+    },
+    {
+      "name": "Versioned_UUID",
+      "type": "string",
+      "field_uuid": "77777777-0006-4000-8000-000000000105"
+    },
+    {
+      "name": "Session_Id",
+      "type": "string",
+      "field_uuid": "77777777-0007-4000-8000-000000000105"
+    },
+    {
+      "name": "Author",
+      "type": "string",
+      "field_uuid": "77777777-0008-4000-8000-000000000105"
+    },
+    {
+      "name": "Description",
+      "type": "string",
+      "field_uuid": "77777777-0009-4000-8000-000000000105"
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "field_uuid": "77777777-000a-4000-8000-000000000105"
+    },
+    {
+      "name": "License",
+      "type": "string",
+      "field_uuid": "77777777-000b-4000-8000-000000000105"
+    }
+  ],
+  "Values": [
+    [
+      "88888888-0001-4000-8000-000000000105",
+      "Canvas_Flow",
+      "1.2.0",
+      "122",
+      "/storage/emulated/0/Admin/Dev/Repos/Canvas_Flow",
+      "GUID_PLACEHOLDER",
+      "235484d7-8358-45da-bd52-2fa8fc1c9fc9",
+      "95ebcda7-f529-4147-8242-3957d1b5867f",
+      "Elton Boehnen \u00b7 boehnenelton2024@gmail.com \u00b7 boehnenelton2024.pages.dev \u00b7 github.com/boehnenelton",
+      "Canvas Flow Application - Built on Canvas Core Framework and Canvas_Flow Extension",
+      "app",
+      "PolyForm-Noncommercial-1.0.0"
+    ]
+  ]
+}

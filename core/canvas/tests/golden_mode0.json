@@ -1,0 +1,543 @@
+{
+  "head": {
+    "Format": "BEJSON",
+    "Format_Version": "105a",
+    "Format_Creator": "Elton Boehnen",
+    "Schema_Name": "mfdb140",
+    "Schema_Version": "1.0.1",
+    "Schema_Description": "mfdb140 single-file package mapping each BEHTML canvas object to an MFDB entity.",
+    "Chunk_Date": "<date>",
+    "Session_Is_Mounted": false,
+    "Mount_Path": "",
+    "Package_Version": "1",
+    "MFDB_Version": "1.40",
+    "DB_Name": "golden",
+    "Package_Format": "MFDB-Chunked-105a",
+    "Records_Type": [
+      "mfdb140"
+    ],
+    "Fields": [
+      {
+        "name": "File_Name",
+        "type": "string",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "File_Extension",
+        "type": "string",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "File_Content",
+        "type": "string",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "File_Version",
+        "type": "string",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "File_Hash",
+        "type": "string",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "Relative_Path",
+        "type": "string",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "Is_Binary",
+        "type": "boolean",
+        "field_uuid": "<uuid>"
+      },
+      {
+        "name": "Is_Mounted",
+        "type": "boolean",
+        "field_uuid": "<uuid>"
+      }
+    ],
+    "Values": []
+  },
+  "files": [
+    {
+      "path": "105a.mfdb.bejson",
+      "content": {
+        "Format": "BEJSON",
+        "Format_Version": "105a",
+        "Format_Creator": "Elton Boehnen",
+        "MFDB_Version": "1.40",
+        "DB_Name": "golden",
+        "Network_Role": "Master",
+        "Records_Type": [
+          "mfdb"
+        ],
+        "Fields": [
+          {
+            "name": "entity_name",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "file_path",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "record_count",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "schema_version",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          }
+        ],
+        "Values": [
+          [
+            "<uuid>",
+            "canvas_meta",
+            "data/canvas_meta.bejson",
+            1,
+            "1.0.0"
+          ],
+          [
+            "<uuid>",
+            "obj_square_001",
+            "data/obj_square_001.bejson",
+            1,
+            "1.0.0"
+          ],
+          [
+            "<uuid>",
+            "obj_circle_002",
+            "data/obj_circle_002.bejson",
+            1,
+            "1.0.0"
+          ],
+          [
+            "<uuid>",
+            "obj_square_003",
+            "data/obj_square_003.bejson",
+            1,
+            "1.0.0"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "data/canvas_meta.bejson",
+      "content": {
+        "Format": "BEJSON",
+        "Format_Version": "105a",
+        "Format_Creator": "Elton Boehnen",
+        "Parent_Hierarchy": "../105a.mfdb.bejson",
+        "Records_Type": [
+          "canvas_meta"
+        ],
+        "Fields": [
+          {
+            "name": "db_name",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "behtml_lanes",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "behtml_ry",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "stage_width",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "stage_height",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "show_grid",
+            "type": "boolean",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "next_id",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "updated_at",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          }
+        ],
+        "Values": [
+          [
+            "<uuid>",
+            "golden",
+            8,
+            32,
+            1000,
+            600,
+            false,
+            4,
+            "<ts>"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "data/obj_square_001.bejson",
+      "content": {
+        "Format": "BEJSON",
+        "Format_Version": "105a",
+        "Format_Creator": "Elton Boehnen",
+        "Parent_Hierarchy": "../105a.mfdb.bejson",
+        "Records_Type": [
+          "obj_square_001"
+        ],
+        "Fields": [
+          {
+            "name": "obj_uuid",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_id",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_entity_name",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_type",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_label",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_cx",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_cy",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_x",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_y",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_size",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_width",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_height",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "grid_lane",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "grid_row",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "z_index",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_updated_at",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          }
+        ],
+        "Values": [
+          [
+            "<uuid>",
+            "<uuid>",
+            1,
+            "obj_square_001",
+            "square",
+            "Square 1",
+            200,
+            200,
+            168,
+            168,
+            64,
+            64,
+            64,
+            1,
+            5,
+            2,
+            "<ts>"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "data/obj_circle_002.bejson",
+      "content": {
+        "Format": "BEJSON",
+        "Format_Version": "105a",
+        "Format_Creator": "Elton Boehnen",
+        "Parent_Hierarchy": "../105a.mfdb.bejson",
+        "Records_Type": [
+          "obj_circle_002"
+        ],
+        "Fields": [
+          {
+            "name": "obj_uuid",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_id",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_entity_name",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_type",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_label",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_cx",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_cy",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_x",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_y",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_size",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_width",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_height",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "grid_lane",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "grid_row",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "z_index",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_updated_at",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          }
+        ],
+        "Values": [
+          [
+            "<uuid>",
+            "<uuid>",
+            2,
+            "obj_circle_002",
+            "circle",
+            "Circle 2",
+            400,
+            300,
+            352,
+            252,
+            96,
+            96,
+            96,
+            3,
+            7,
+            2,
+            "<ts>"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "data/obj_square_003.bejson",
+      "content": {
+        "Format": "BEJSON",
+        "Format_Version": "105a",
+        "Format_Creator": "Elton Boehnen",
+        "Parent_Hierarchy": "../105a.mfdb.bejson",
+        "Records_Type": [
+          "obj_square_003"
+        ],
+        "Fields": [
+          {
+            "name": "obj_uuid",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_id",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_entity_name",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_type",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_label",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_cx",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_cy",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_x",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "pos_y",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_size",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_width",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "dim_height",
+            "type": "number",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "grid_lane",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "grid_row",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "z_index",
+            "type": "integer",
+            "field_uuid": "<uuid>"
+          },
+          {
+            "name": "obj_updated_at",
+            "type": "string",
+            "field_uuid": "<uuid>"
+          }
+        ],
+        "Values": [
+          [
+            "<uuid>",
+            "<uuid>",
+            3,
+            "obj_square_003",
+            "square",
+            "Square 3",
+            410,
+            380,
+            378,
+            348,
+            64,
+            64,
+            64,
+            3,
+            10,
+            2,
+            "<ts>"
+          ]
+        ]
+      }
+    }
+  ]
+}

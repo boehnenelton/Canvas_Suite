@@ -1,0 +1,671 @@
+/* =========================================================
+   BEHTML Experimental Flow — Base Spatial Shell & Workspace
+   Policy 8.1 Tri-Color (#FFFFFF, #000000, #DE2626), 0px Radius
+   ========================================================= */
+
+:root {
+  --be-white: #FFFFFF;
+  --be-black: #000000;
+  --be-red: #DE2626;
+  --be-ry: 32px;
+  --be-ruler: 32px;
+  --be-font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --be-font-mono: 'Roboto Mono', 'Source Code Pro', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--be-white);
+  color: var(--be-black);
+  font-family: var(--be-font-ui);
+  font-size: 13px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Root Spatial Shell */
+.be-app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--be-white);
+}
+
+/* =========================================================
+   ROW 0 (Ry = 32px): Windows-Style Top Menu Bar
+   ========================================================= */
+.be-menubar {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  height: var(--be-ry);
+  min-height: var(--be-ry);
+  max-height: var(--be-ry);
+  background-color: var(--be-black);
+  color: var(--be-white);
+  border-bottom: 1px solid var(--be-black);
+  overflow: visible;
+}
+
+.be-menubar__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.be-menubar__trigger {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  background-color: var(--be-black);
+  color: var(--be-white);
+  font-family: var(--be-font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.be-menubar__trigger:hover,
+.be-menubar__item--open .be-menubar__trigger {
+  background-color: var(--be-red);
+  color: var(--be-white);
+}
+
+.be-menubar__dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 196px;
+  background-color: var(--be-white);
+  color: var(--be-black);
+  border: 1px solid var(--be-black);
+  z-index: 200;
+}
+
+.be-menubar__item--open .be-menubar__dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.be-menubar__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--be-ry);
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--be-black);
+  background-color: var(--be-white);
+  color: var(--be-black);
+  font-family: var(--be-font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.be-menubar__option:last-child {
+  border-bottom: 0;
+}
+
+.be-menubar__option:hover {
+  background-color: var(--be-black);
+  color: var(--be-white);
+}
+
+.be-menubar__check {
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--be-red);
+}
+
+.be-menubar__option:hover .be-menubar__check {
+  color: var(--be-white);
+}
+
+.be-menubar__status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  color: var(--be-white);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ROW 1 & ROW 2 (Ry = 32px each): Dual Horizontal Toolbars
+   ========================================================= */
+.be-toolbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  height: var(--be-ry);
+  min-height: var(--be-ry);
+  max-height: var(--be-ry);
+  width: 100%;
+  background-color: var(--be-white);
+  color: var(--be-black);
+  border-bottom: 1px solid var(--be-black);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.be-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.be-toolbar__track {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  height: 100%;
+  white-space: nowrap;
+}
+
+/* Unselected: square 32x32 icon-only button */
+.be-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  min-width: var(--be-ry);
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--be-black);
+  background-color: var(--be-white);
+  color: var(--be-black);
+  font-family: var(--be-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.be-tool-btn:hover {
+  background-color: var(--be-black);
+  color: var(--be-white);
+}
+
+.be-tool-btn__icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Label hidden until selected */
+.be-tool-btn__label {
+  display: none;
+}
+
+/* Selected: red background, white icon + visible label */
+.be-tool-btn--active,
+.be-tool-btn--active:hover {
+  padding: 0 10px;
+  background-color: var(--be-red);
+  color: var(--be-white);
+}
+
+.be-tool-btn--active .be-tool-btn__label,
+.be-tool-btn--labeled .be-tool-btn__label {
+  display: inline;
+}
+
+.be-flow-status-strip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--be-black);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   WORKSPACE: X/Y Rulers + White Empty Canvas + Above Layer
+   ========================================================= */
+.be-workspace {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: var(--be-ruler) 1fr;
+  grid-template-rows: var(--be-ruler) 1fr;
+  width: 100%;
+  min-height: 0;
+  background-color: var(--be-white);
+  overflow: hidden;
+}
+
+.be-ruler-corner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--be-black);
+  color: var(--be-white);
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border-right: 1px solid var(--be-white);
+  border-bottom: 1px solid var(--be-white);
+}
+
+.be-ruler-x,
+.be-ruler-y {
+  position: relative;
+  background-color: var(--be-black);
+  overflow: hidden;
+}
+
+.be-ruler-x {
+  border-bottom: 1px solid var(--be-black);
+}
+
+.be-ruler-y {
+  border-right: 1px solid var(--be-black);
+}
+
+.be-ruler-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.be-ruler-tracker {
+  position: absolute;
+  background-color: var(--be-red);
+  pointer-events: none;
+  display: none;
+}
+
+.be-ruler-tracker--x {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+}
+
+.be-ruler-tracker--y {
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+/* Canvas Stage (Bottom Base Layer + Above Object Layer) */
+.be-canvas-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--be-white);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.be-canvas-stage--placing {
+  cursor: crosshair;
+}
+
+.be-canvas-stage--selecting {
+  cursor: default;
+}
+
+/* Optional BEHTML base-layer reference grid (off by default) */
+.be-base-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+}
+
+.be-base-grid--visible {
+  display: block;
+}
+
+/* Connector Layer (zIndex = 1, Behind Shapes) */
+.be-connector-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.be-connector-line {
+  stroke: var(--be-black);
+  stroke-width: 2px;
+}
+
+.be-connector-line--loopback {
+  stroke-dasharray: 6 3;
+}
+
+.be-connector-line--active {
+  stroke: var(--be-red);
+  stroke-width: 3px;
+}
+
+.be-connector-arrow {
+  fill: var(--be-black);
+}
+
+.be-connector-arrow--active {
+  fill: var(--be-red);
+}
+
+.be-anchor-dot {
+  fill: var(--be-white);
+  stroke: var(--be-black);
+  stroke-width: 2px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: r 0.15s ease, fill 0.15s ease;
+}
+
+.be-anchor-dot--loopback {
+  stroke: var(--be-red);
+}
+
+.be-anchor-dot:hover {
+  fill: var(--be-red);
+  stroke: var(--be-red);
+}
+
+.be-anchor-hit {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Independent Above Layer for Diagram Objects */
+.be-object-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.be-shape {
+  position: absolute;
+  background-color: var(--be-white);
+  border: 2px solid var(--be-black);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}
+
+.be-shape:active {
+  cursor: grabbing;
+}
+
+.be-shape--selected {
+  border-color: var(--be-red);
+}
+
+.be-shape--runtime-active {
+  border-color: var(--be-red);
+  border-width: 3px;
+  box-shadow: 0 0 0 3px rgba(222, 38, 38, 0.25);
+}
+
+.be-shape--start {
+  border-width: 3px;
+}
+
+.be-shape--end {
+  border-width: 3px;
+  outline: 2px solid var(--be-black);
+  outline-offset: 2px;
+}
+
+.be-shape--redirect {
+  border-color: #B45309;
+}
+
+.be-shape--variable {
+  border-style: dashed;
+}
+
+.be-shape--loopback {
+  border-style: double;
+  border-width: 4px;
+}
+
+.be-node-pill {
+  font-family: var(--be-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  background-color: var(--be-black);
+  color: var(--be-white);
+  margin-bottom: 3px;
+  pointer-events: none;
+}
+
+.be-node-pill--start {
+  background-color: #15803D;
+}
+
+.be-node-pill--end {
+  background-color: var(--be-red);
+}
+
+.be-node-pill--redirect {
+  background-color: #B45309;
+}
+
+.be-node-pill--variable,
+.be-node-pill--var {
+  background-color: #1D4ED8;
+}
+
+.be-node-pill--loopback {
+  background-color: var(--be-black);
+}
+
+.be-node-label {
+  font-family: var(--be-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--be-black);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.be-node-fields-badge {
+  font-family: var(--be-font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--be-red);
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+/* Center crosshair pip on selected shape */
+.be-shape--selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  background-color: var(--be-red);
+  pointer-events: none;
+}
+
+/* Live X, Y Measurement Readout */
+.be-coords-hud {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 5;
+  padding: 5px 8px;
+  background-color: var(--be-black);
+  color: var(--be-white);
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.be-zoom-overlay {
+  position: absolute;
+  right: 8px;
+  bottom: 38px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.be-zoom-overlay.be-hidden {
+  display: none;
+}
+
+.be-zoom-overlay__btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--be-black);
+  border-radius: 0;
+  background-color: var(--be-white);
+  color: var(--be-black);
+  font-family: var(--be-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.be-zoom-overlay__btn:active {
+  background-color: var(--be-red, #DE2626);
+  color: var(--be-white);
+  border-color: var(--be-red, #DE2626);
+}
+
+
+/* =========================================================
+   WORLD LAYER + CAMERA (canvas_mode >= 1). Mode 0 = plain full-size container, no transform.
+   ========================================================= */
+.be-world {
+  position: absolute;
+  inset: 0;
+}
+
+.be-world--camera {
+  inset: auto;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.be-world--camera .be-object-layer {
+  overflow: visible;
+}
+
+.be-world--camera .be-connector-line,
+.be-world--camera .be-anchor-dot,
+.be-world--camera .be-connector-arrow {
+  vector-effect: non-scaling-stroke;
+}
+
+.be-canvas-stage--panning {
+  cursor: grab;
+}
+
+.be-canvas-stage--panning .be-shape {
+  cursor: grab;
+}
+
+.be-canvas-stage--panning-active,
+.be-canvas-stage--panning-active .be-shape {
+  cursor: grabbing;
+}
+
+/* Level of detail: labels become transparent ghosts above the node, full opacity when selected */
+.be-world--lod-half .be-node-label,
+.be-world--lod-dot .be-node-label {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  max-width: none;
+  overflow: visible;
+  transform: translateX(-50%) scale(var(--be-inv, 1));
+  transform-origin: 50% 100%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.be-world--lod-half .be-shape--selected .be-node-label,
+.be-world--lod-half .be-shape--runtime-active .be-node-label {
+  opacity: 1;
+}
+
+.be-world--lod-dot .be-node-label {
+  opacity: 0;
+}
+
+.be-world--lod-dot .be-shape--selected .be-node-label,
+.be-world--lod-dot .be-shape--runtime-active .be-node-label {
+  opacity: 1;
+}
+
+.be-world--lod-dot .be-node-pill {
+  font-size: 0;
+  padding: 0;
+  margin: 0;
+  width: 70%;
+  height: 35%;
+}
+
+.be-world--lod-dot .be-node-fields-badge {
+  display: none;
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEJSON Flow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/behtml_base.css">
+  <link rel="stylesheet" href="css/behtml_panels.css">
+</head>
+<body>
+  <div class="be-app" data-be-layout="diagram-shell">
+
+    <!-- ROW 0: File / Edit / View / Tools / Apps Menu Bar (Ry = 32px) -->
+    <nav class="be-menubar" data-be-row="0" aria-label="Main Menu">
+      <div class="be-menubar__item" data-menu="file">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:new">New Flow</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:open">Import MFDB-140</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:save">Export MFDB-140</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="edit">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:undo">Undo</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:redo">Redo</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:properties">Node Properties</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:delete">Delete Selected</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="view">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">View</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:grid">
+            <span>Toggle 8-Lane Grid</span>
+            <span class="be-menubar__check" id="be-check-grid"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:snap">
+            <span>Snap to Grid</span>
+            <span class="be-menubar__check" id="be-check-snap"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:zoom">
+            <span>Show Zoom</span>
+            <span class="be-menubar__check" id="be-check-zoom"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:objects">
+            <span>View Objects</span>
+            <span class="be-menubar__check" id="be-check-objects"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:schema">
+            <span>View Schema</span>
+            <span class="be-menubar__check" id="be-check-schema"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:screenshot">
+            <span>Take Screenshot</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="tools">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Tools</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="selector">Selector</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="shape">Shape</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="flow">Flow Transport</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="apps">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Apps</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="apps:diagram">Diagram</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__status" id="be-menubar-status">NO FILE LOADED</div>
+    </nav>
+
+    <!-- ROW 1: Top Toolbar - maintools (Ry = 32px, Horizontally Scrollable) -->
+    <div class="be-toolbar be-toolbar--maintools" data-be-row="1" role="toolbar" aria-label="Main Tools">
+      <div class="be-toolbar__track" id="be-maintools-track"></div>
+    </div>
+
+    <!-- ROW 2: Bottom Toolbar - selected tool options (Ry = 32px, Horizontally Scrollable) -->
+    <div class="be-toolbar be-toolbar--options" data-be-row="2" role="toolbar" aria-label="Selected Tool Options">
+      <div class="be-toolbar__track" id="be-tooloptions-track"></div>
+    </div>
+
+    <!-- WORKSPACE: Rulers + White Canvas + Above Object Layer + Overlay Panels -->
+    <main class="be-workspace" id="be-workspace" aria-label="Diagram Workspace">
+      <div class="be-ruler-corner" aria-hidden="true">X/Y</div>
+
+      <div class="be-ruler-x" aria-hidden="true">
+        <canvas class="be-ruler-canvas" id="be-ruler-x-canvas"></canvas>
+        <div class="be-ruler-tracker be-ruler-tracker--x" id="be-tracker-x"></div>
+      </div>
+
+      <div class="be-ruler-y" aria-hidden="true">
+        <canvas class="be-ruler-canvas" id="be-ruler-y-canvas"></canvas>
+        <div class="be-ruler-tracker be-ruler-tracker--y" id="be-tracker-y"></div>
+      </div>
+
+      <div class="be-canvas-stage" id="be-canvas-stage">
+        <canvas class="be-base-grid" id="be-base-grid"></canvas>
+        <div class="be-world" id="be-world">
+          <svg class="be-connector-layer" id="be-connector-layer"></svg>
+          <div class="be-object-layer" id="be-object-layer"></div>
+        </div>
+        <div class="be-zoom-overlay be-hidden" id="be-zoom-overlay" aria-label="Zoom Controls">
+          <button type="button" class="be-zoom-overlay__btn" id="be-zoom-in-btn" title="Zoom In" aria-label="Zoom In">+</button>
+          <button type="button" class="be-zoom-overlay__btn" id="be-zoom-out-btn" title="Zoom Out" aria-label="Zoom Out">&minus;</button>
+        </div>
+        <div class="be-coords-hud" id="be-coords-hud">X: 0  Y: 0</div>
+      </div>
+
+      <!-- OVERLAY PANEL: View Objects -->
+      <section class="be-overlay-panel be-overlay-panel--objects be-hidden" id="be-panel-objects" aria-label="Objects Panel">
+        <header class="be-panel__header">
+          <div class="be-panel__title-group">
+            <span class="be-panel__title">Objects</span>
+            <span class="be-panel__badge" id="be-objects-count">0</span>
+          </div>
+          <button type="button" class="be-panel__close" id="be-panel-objects-close" aria-label="Close Objects Panel">×</button>
+        </header>
+        <div class="be-panel__body">
+          <ul class="be-objects-list" id="be-objects-list"></ul>
+          <div class="be-panel__empty" id="be-objects-empty">No objects on canvas.</div>
+        </div>
+        <footer class="be-panel__footer">
+          <span>MFDB ENTITIES</span>
+          <span>LONG-PRESS NODE FOR PROPS</span>
+        </footer>
+      </section>
+
+      <!-- OVERLAY PANEL: View Schema (Live BEJSON 105 / MFDB-140) -->
+      <section class="be-overlay-panel be-overlay-panel--schema be-hidden" id="be-panel-schema" aria-label="Live Schema Panel">
+        <header class="be-panel__header">
+          <div class="be-panel__title-group">
+            <span class="be-panel__title">Live BEJSON Schema</span>
+          </div>
+          <button type="button" class="be-panel__close" id="be-panel-schema-close" aria-label="Close Schema Panel">×</button>
+        </header>
+        <div class="be-panel__subbar" role="tablist">
+          <button type="button" class="be-panel__tab be-panel__tab--active" role="tab" data-schema-tab="mfdb140">MFDB-140</button>
+          <button type="button" class="be-panel__tab" role="tab" data-schema-tab="manifest">Manifest 105a</button>
+          <button type="button" class="be-panel__tab" role="tab" data-schema-tab="positions">Position Map</button>
+        </div>
+        <div class="be-panel__body">
+          <pre class="be-schema-pre" id="be-schema-pre"></pre>
+        </div>
+        <footer class="be-panel__footer">
+          <span class="be-schema-valid" id="be-schema-valid">VALID MFDB-140</span>
+          <div class="be-panel__actions">
+            <button type="button" class="be-btn-mini" id="be-schema-copy">Copy</button>
+            <button type="button" class="be-btn-mini be-btn-mini--accent" id="be-schema-export">Export</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- OVERLAY PANEL: Insert Component at Flow Anchor -->
+      <section class="be-overlay-panel be-overlay-panel--insert-node be-hidden" id="be-panel-insert-node" aria-label="Insert Component">
+        <header class="be-panel__header">
+          <div class="be-panel__title-group">
+            <span class="be-panel__title" id="be-insert-title">Insert Component</span>
+          </div>
+          <button type="button" class="be-panel__close" id="be-panel-insert-close" aria-label="Close Insert Panel">×</button>
+        </header>
+        <div class="be-panel__body be-panel__body--padded">
+          <div class="be-flow-insert-desc" id="be-insert-desc">Select a component to insert at the connector anchor dot:</div>
+          
+          <div class="be-component-options" id="be-comp-options">
+            <label class="be-component-card be-component-card--selected" data-comp-type="shape">
+              <input type="radio" name="flow-comp-choice" value="shape" checked class="be-comp-radio">
+              <div class="be-comp-info">
+                <div class="be-comp-title">Process Action</div>
+                <div class="be-comp-sub">Standard process / action shape</div>
+              </div>
+            </label>
+            
+            <label class="be-component-card" data-comp-type="redirect">
+              <input type="radio" name="flow-comp-choice" value="redirect" class="be-comp-radio">
+              <div class="be-comp-info">
+                <div class="be-comp-title">Redirection Gate</div>
+                <div class="be-comp-sub">Conditional routing or feature flag gate</div>
+              </div>
+            </label>
+
+            <label class="be-component-card" data-comp-type="variable">
+              <input type="radio" name="flow-comp-choice" value="variable" class="be-comp-radio">
+              <div class="be-comp-info">
+                <div class="be-comp-title">Variable / Counter</div>
+                <div class="be-comp-sub">Auto-incrementing counter (+1) or variable</div>
+              </div>
+            </label>
+
+            <label class="be-component-card" data-comp-type="loopback">
+              <input type="radio" name="flow-comp-choice" value="loopback" class="be-comp-radio">
+              <div class="be-comp-info">
+                <div class="be-comp-title">Loopback Shape</div>
+                <div class="be-comp-sub">Multi-anchor backward return loop to upstream node</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="be-form-group">
+            <label for="be-node-label-input" class="be-label">Label / Name:</label>
+            <input type="text" class="be-input" id="be-node-label-input" value="Process Step" placeholder="e.g. Process Step">
+          </div>
+
+          <div class="be-form-group be-hidden" id="be-redirect-options">
+            <label for="be-feature-flag-input" class="be-label">Feature Flag Key:</label>
+            <input type="text" class="be-input" id="be-feature-flag-input" value="feature_active" placeholder="e.g. feature_active">
+          </div>
+
+          <div class="be-form-group be-hidden" id="be-variable-options">
+            <label for="be-var-mode-select" class="be-label">Variable Mode:</label>
+            <select class="be-input" id="be-var-mode-select">
+              <option value="counter" selected>Counter (+1 auto-increment)</option>
+              <option value="declare">Custom Field Declaration</option>
+              <option value="accumulate">Accumulate (+step_delta)</option>
+            </select>
+          </div>
+
+          <div class="be-form-group be-hidden" id="be-loopback-options">
+            <label for="be-loopback-target-select" class="be-label">Loop Back To Node:</label>
+            <select class="be-input" id="be-loopback-target-select"></select>
+            <label for="be-loopback-count-input" class="be-label">Max Loop Iterations:</label>
+            <input type="number" class="be-input" id="be-loopback-count-input" value="2" min="1" max="50">
+          </div>
+        </div>
+        <footer class="be-panel__footer">
+          <button type="button" class="be-btn-secondary" id="be-panel-insert-cancel">Cancel</button>
+          <button type="button" class="be-btn-primary" id="be-panel-insert-submit">Insert</button>
+        </footer>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- STARTUP FILE GATE MODAL (Forces Create New or Import MFDB-140 File) -->
+  <div class="be-startup-gate" id="be-startup-gate" role="dialog" aria-modal="true" aria-labelledby="be-startup-title">
+    <div class="be-startup-card">
+      <header class="be-startup-card__header">
+        <span id="be-startup-title">BEJSON Flow</span>
+        <span class="be-startup-card__tag">MFDB-140</span>
+      </header>
+
+      <div class="be-startup-card__section">
+        <h2 class="be-startup-card__heading">Create New Flow</h2>
+        <p class="be-startup-card__desc">Initialize a new MFDB-140 flow session. Each placed object is tracked as its own BEJSON 105 MFDB entity.</p>
+        <div class="be-startup-form-row">
+          <input type="text" class="be-input" id="be-startup-dbname" value="untitled_flow" placeholder="flow_name" aria-label="Database Name">
+          <button type="button" class="be-btn-primary" id="be-startup-create">New Flow</button>
+        </div>
+      </div>
+
+      <div class="be-startup-card__section">
+        <h2 class="be-startup-card__heading">Import MFDB-140 File</h2>
+        <p class="be-startup-card__desc">Load an existing single-file <code>.mfdb140.bejson</code> package to restore all MFDB entities and object positions.</p>
+        <div class="be-startup-form-row">
+          <button type="button" class="be-btn-secondary" id="be-startup-import">Import .mfdb140.bejson</button>
+          <button type="button" class="be-btn-secondary be-hidden" id="be-startup-cancel">Cancel</button>
+        </div>
+        <div class="be-startup-error be-hidden" id="be-startup-error" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN HIGH-CONTRAST OVERLAY: Node Specific Properties
+       ========================================================= -->
+  <section class="be-overlay-panel be-overlay-panel--node-props be-hidden" id="be-panel-node-props" role="dialog" aria-modal="true" aria-label="Node Properties">
+    <header class="be-panel__header be-props-fullscreen-header">
+      <div class="be-panel__title-group">
+        <span class="be-panel__title" id="be-props-title">Node Properties</span>
+        <span class="be-panel__badge" id="be-props-type-badge">SHAPE</span>
+      </div>
+      <button type="button" class="be-panel__close" id="be-panel-props-close" aria-label="Close Node Properties" title="Close Overlay (Esc)">✕</button>
+    </header>
+    <div class="be-panel__body be-panel__body--padded be-props-fullscreen-body">
+      <!-- Basic Identity & Label -->
+      <div class="be-props-meta" id="be-props-meta">ID: 1 | Center: (0, 0)</div>
+      <div class="be-form-group">
+        <label for="be-props-label-input" class="be-label">Node Label:</label>
+        <div class="be-inline-row">
+          <input type="text" class="be-input" id="be-props-label-input" placeholder="Node Label">
+          <button type="button" class="be-btn-mini" id="be-props-label-save">Save</button>
+        </div>
+      </div>
+
+      <!-- End / Stop Node Condition Section (Visible for End Nodes) -->
+      <div class="be-props-section be-hidden" id="be-props-stop-section">
+        <div class="be-props-section__title">Stop Condition (End Node)</div>
+        <div class="be-form-group">
+          <label for="be-stop-cond-type" class="be-label">Condition Type:</label>
+          <select class="be-input" id="be-stop-cond-type">
+            <option value="always">Immediate Stop (Always)</option>
+            <option value="time_running">Time Running (&gt;= ms)</option>
+            <option value="variable_equals">Variable Value Equals (==)</option>
+            <option value="variable_gte">Variable Value &gt;= Target</option>
+          </select>
+        </div>
+        <div class="be-form-group" id="be-stop-var-group">
+          <label for="be-stop-var-input" class="be-label">Variable Name:</label>
+          <input type="text" class="be-input" id="be-stop-var-input" placeholder="e.g. request_count">
+        </div>
+        <div class="be-form-group" id="be-stop-target-group">
+          <label for="be-stop-target-input" class="be-label">Target Value / Threshold:</label>
+          <input type="text" class="be-input" id="be-stop-target-input" placeholder="e.g. 3">
+        </div>
+        <div class="be-form-group" id="be-stop-time-group">
+          <label for="be-stop-time-input" class="be-label">Time Running Threshold (ms):</label>
+          <input type="number" class="be-input" id="be-stop-time-input" value="500" min="0">
+        </div>
+        <button type="button" class="be-btn-mini" id="be-stop-cond-save">Apply Stop Condition</button>
+      </div>
+
+      <!-- Shape-Specific Preset Fields (Functions & Attributes Added to Diagram) -->
+      <div class="be-props-section" id="be-props-presets-section">
+        <div class="be-props-section__title">Preset Fields (Shape Functions / Attributes)</div>
+        <div class="be-form-group">
+          <label for="be-preset-select" class="be-label">Select Pre-Made Field:</label>
+          <div class="be-inline-row">
+            <select class="be-input" id="be-preset-select">
+              <option value="" selected disabled>-- Select Pre-Made Field --</option>
+            </select>
+            <button type="button" class="be-btn-mini" id="be-preset-add-btn">Add Preset</button>
+          </div>
+          <div class="be-props-feedback be-hidden" id="be-preset-feedback" role="status"></div>
+        </div>
+        <ul class="be-fields-list" id="be-preset-fields-list"></ul>
+        <div class="be-props-empty" id="be-preset-fields-empty">No preset fields added to diagram entry.</div>
+      </div>
+
+      <!-- Custom Fields (Constants Only Added to Diagram Entry) -->
+      <div class="be-props-section" id="be-props-custom-section">
+        <div class="be-props-section__title">Custom Fields (Diagram Constants)</div>
+        <div class="be-form-group">
+          <label for="be-custom-name-input" class="be-label">Field Name &amp; Type:</label>
+          <div class="be-inline-row">
+            <input type="text" class="be-input" id="be-custom-name-input" placeholder="field_name">
+            <select class="be-input be-input--narrow" id="be-custom-type-select">
+              <option value="string">string</option>
+              <option value="number">number</option>
+              <option value="integer">integer</option>
+              <option value="boolean">boolean</option>
+            </select>
+          </div>
+        </div>
+        <div class="be-form-group">
+          <label for="be-custom-val-input" class="be-label">Constant Value:</label>
+          <div class="be-inline-row">
+            <input type="text" class="be-input" id="be-custom-val-input" placeholder="value">
+            <button type="button" class="be-btn-mini" id="be-custom-add-btn">Add Custom</button>
+          </div>
+        </div>
+        <ul class="be-fields-list" id="be-custom-fields-list"></ul>
+        <div class="be-props-empty" id="be-custom-fields-empty">No custom constant fields on this node.</div>
+      </div>
+
+      <!-- Sanitized Node Options Schema Export / Import (No UUIDs, No Session Specifics, No Values) -->
+      <div class="be-props-section" id="be-props-options-schema-section">
+        <div class="be-props-section__title">Node Options Schema (Sanitized · No UUID / Session / Values)</div>
+        <div class="be-form-group">
+          <div class="be-inline-row be-inline-row--wrap">
+            <button type="button" class="be-btn-mini" id="be-node-schema-select-all">Select All</button>
+            <button type="button" class="be-btn-mini" id="be-node-schema-copy">Copy Schema</button>
+            <button type="button" class="be-btn-mini" id="be-node-schema-export">Export Options Schema</button>
+            <button type="button" class="be-btn-mini" id="be-node-schema-import-file">Import Schema File</button>
+            <button type="button" class="be-btn-mini" id="be-node-schema-apply-text">Apply Schema Text</button>
+          </div>
+          <textarea class="be-input be-node-schema-textarea" id="be-node-schema-textarea" rows="8" spellcheck="false" aria-label="Sanitized Node Options Schema JSON"></textarea>
+          <div class="be-props-empty" id="be-node-schema-status">Exports only structural field definitions (category, name, type, role) with zero personal identifiers, UUIDs, session data, or values.</div>
+        </div>
+      </div>
+    </div>
+    <footer class="be-panel__footer be-props-fullscreen-footer">
+      <span class="be-props-footer-meta">FULL-SCREEN HIGH-CONTRAST NODE PROPERTIES EDITOR</span>
+      <button type="button" class="be-btn-mini be-btn-props-done" id="be-panel-props-done">Done (Esc)</button>
+    </footer>
+  </section>
+
+  <!-- Hidden file input for MFDB-140 single-file import -->
+  <input type="file" id="be-mfdb-file-input" class="be-hidden" accept=".bejson,.json">
+  <!-- Hidden file input for Sanitized Node Options Schema import -->
+  <input type="file" id="be-node-options-file-input" class="be-hidden" accept=".bejson,.json">
+
+  <!-- =========================================================
+       IMPORTED CORE JS LIBRARIES (libraries_105/Lib_JS/Core)
+       ========================================================= -->
+  <!-- Release 320 BEJSON 105 Core Browser UMD Bundle (libraries_105/dist) -->
+  <script src="../../core/bejson_core_bundle.js"></script>
+
+  <!-- CANVAS CORE BACKEND LIBRARY -->
+  <script src="../../core/lib_bejson_canvas_core.js"></script>
+  <script src="../../core/canvas_core_launcher.js"></script>
+  <script src="config/canvas_core_config.js"></script>
+
+  <!-- CANVAS FLOW EXTENSION LIBRARIES -->
+  <script src="lib/Canvas_Flow/lib_bejson_Canvas_Flow_schemas.js"></script>
+  <script src="lib/Canvas_Flow/lib_bejson_Canvas_Flow_presets.js"></script>
+  <script src="lib/Canvas_Flow/lib_bejson_Canvas_Flow_validator.js"></script>
+  <script src="lib/Canvas_Flow/lib_bejson_Canvas_Flow_core.js"></script>
+  <script src="lib/Canvas_Flow/lib_bejson_Canvas_Flow_runtime.js"></script>
+  <script src="lib/Canvas_Flow/lib_bejson_Canvas_Flow_templates.js"></script>
+
+  <!-- SEPARATED FRONTEND UI MODULES -->
+  <script src="js/app_camera.js"></script>
+  <script src="js/app_tools.js"></script>
+  <script src="js/app_rulers.js"></script>
+  <script src="js/app_canvas.js"></script>
+  <script src="js/app_panels.js"></script>
+  <script src="js/app_main.js"></script>
+</body>
+</html>
