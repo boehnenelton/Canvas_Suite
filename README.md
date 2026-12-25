@@ -12,7 +12,6 @@ Unified offline studio suite for spatial diagramming, deterministic node-and-flo
 ## Master Table of Contents
 
 - [Suite Overview and Quickstart](#suite-overview-and-quickstart)
-- [Screenshots (Playwright Verified)](#screenshots-playwright-verified)
 - [Core Immutability and Shared Architecture](#core-immutability-and-shared-architecture)
   - [Single Root Core Layout](#single-root-core-layout)
   - [Immutability Contract and Leaf-Dependency Law](#immutability-contract-and-leaf-dependency-law)
@@ -57,28 +56,6 @@ node tests/test_suite_105_core_and_flow.js
 node tests/test_diagrammer_territories.js
 node tests/test_suite_105_paint.js
 ```
-
-## Screenshots (Playwright Verified)
-
-Captured at `1280x800` via headless Chromium (`termux_playwright`) with **0 console errors and 0 page errors** across all three studios.
-
-### Canvas Diagrammer
-
-![Canvas Diagrammer Startup Gate](docs/screenshots/01_canvas_diagrammer_startup.png)
-
-![Canvas Diagrammer Active Workspace](docs/screenshots/02_canvas_diagrammer_workspace.png)
-
-### Canvas Flow
-
-![Canvas Flow Startup Gate](docs/screenshots/03_canvas_flow_startup.png)
-
-![Canvas Flow Active Paged Workspace](docs/screenshots/04_canvas_flow_workspace.png)
-
-### Canvas Paint
-
-![Canvas Paint Startup Gate](docs/screenshots/05_canvas_paint_startup.png)
-
-![Canvas Paint Active 64x64 Pixel Workspace](docs/screenshots/06_canvas_paint_workspace.png)
 
 ## Core Immutability and Shared Architecture
 
@@ -212,7 +189,11 @@ Optional URL query overrides supported by `canvas_core_launcher.js`:
 - `?enable_territories=false` - Disables Territories at runtime.
 - `?canvas_mode=2` - Switches to paged world mode if needed for testing.
 
+![Canvas Diagrammer Startup Gate (MFDB 1.40)](docs/screenshots/01_canvas_diagrammer_startup.png)
+
 ### Core Features
+
+![Canvas Diagrammer Active Workspace](docs/screenshots/02_canvas_diagrammer_workspace.png)
 
 - **Shapes:** `square`, `rectangle`, `circle`, and `diamond` with automatic 3x12 character label wrapping, customizable hex fill colors, and automatic foreground font inversion for contrast.
 - **Anchor Modes:**
@@ -408,7 +389,11 @@ http://localhost:8000/apps/Canvas_Flow/
 
 URL query overrides are parsed by `canvas_core_launcher.js` at boot and emit the launch event logged to the browser console (`[CanvasCore 105 Launch] Canvas_Flow ...`).
 
+![Canvas Flow Startup Gate (MFDB 1.40)](docs/screenshots/03_canvas_flow_startup.png)
+
 ### Core Features
+
+![Canvas Flow Active Paged Workspace](docs/screenshots/04_canvas_flow_workspace.png)
 
 - **Startup Gate:** Create a new paged flow workspace or import an existing validated MFDB 1.40 package.
 - **Insert Component Modal:** Add typed flow nodes from built-in templates and presets directly onto the active page.
@@ -579,7 +564,11 @@ http://localhost:8000/apps/Canvas_Paint/
 
 The Browser Studio supports right-click guard, `pointercancel` safety, resize bounds (`1..1024`), 32 MB import guard, and 7 sanitized browser exports (including binary GIF89a `Uint8Array`).
 
+![Canvas Paint Startup Gate (BEJSON 105 / MFDB 1.40)](docs/screenshots/05_canvas_paint_startup.png)
+
 ### Drawing Tools and Palette Contract
+
+![Canvas Paint Active 64x64 Pixel Workspace](docs/screenshots/06_canvas_paint_workspace.png)
 
 - **Indexed Palette (0-9):** Strict integer palette indices; booleans and whitespace strings are rejected by `normalizeColorIndex`.
 - **Named Color Chamber:** Quick-access bindings including `#DE2626`, white, black, and gray.
