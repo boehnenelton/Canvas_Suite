@@ -12,6 +12,7 @@ Unified offline studio suite for spatial diagramming, deterministic node-and-flo
 ## Master Table of Contents
 
 - [Suite Overview and Quickstart](#suite-overview-and-quickstart)
+- [Screenshots (Playwright Verified)](#screenshots-playwright-verified)
 - [Core Immutability and Shared Architecture](#core-immutability-and-shared-architecture)
   - [Single Root Core Layout](#single-root-core-layout)
   - [Immutability Contract and Leaf-Dependency Law](#immutability-contract-and-leaf-dependency-law)
@@ -56,6 +57,28 @@ node tests/test_suite_105_core_and_flow.js
 node tests/test_diagrammer_territories.js
 node tests/test_suite_105_paint.js
 ```
+
+## Screenshots (Playwright Verified)
+
+Captured at `1280x800` via headless Chromium (`termux_playwright`) with **0 console errors and 0 page errors** across all three studios.
+
+### Canvas Diagrammer
+
+![Canvas Diagrammer Startup Gate](docs/screenshots/01_canvas_diagrammer_startup.png)
+
+![Canvas Diagrammer Active Workspace](docs/screenshots/02_canvas_diagrammer_workspace.png)
+
+### Canvas Flow
+
+![Canvas Flow Startup Gate](docs/screenshots/03_canvas_flow_startup.png)
+
+![Canvas Flow Active Paged Workspace](docs/screenshots/04_canvas_flow_workspace.png)
+
+### Canvas Paint
+
+![Canvas Paint Startup Gate](docs/screenshots/05_canvas_paint_startup.png)
+
+![Canvas Paint Active 64x64 Pixel Workspace](docs/screenshots/06_canvas_paint_workspace.png)
 
 ## Core Immutability and Shared Architecture
 
