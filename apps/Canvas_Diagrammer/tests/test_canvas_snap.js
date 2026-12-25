@@ -66,8 +66,10 @@ const snapOn = core.createCanvasStore({ canvasMode: 1 });
 snapOn.setSnapToGrid(true);
 const metaOn = snapOn.buildCanvasMetaEntityDoc();
 assert.deepStrictEqual(metaOn.Fields, metaOff.Fields);
-const rowOff = metaOff.Values[0].slice(); rowOff[7] = null;
-const rowOn = metaOn.Values[0].slice(); rowOn[7] = null;
+const bejsonCore = require('../../../core/bejson_core_bundle.js');
+const updatedIdx = bejsonCore.bejson_core_get_field_map(metaOff).updated_at;
+const rowOff = metaOff.Values[0].slice(); rowOff[0] = null; rowOff[updatedIdx] = null;
+const rowOn = metaOn.Values[0].slice(); rowOn[0] = null; rowOn[updatedIdx] = null;
 assert.deepStrictEqual(rowOn, rowOff, 'export meta is identical with snap on or off');
 console.log('✓ Canvas store snap-to-grid (default off, add/move, collision, export unchanged) passed.');
 

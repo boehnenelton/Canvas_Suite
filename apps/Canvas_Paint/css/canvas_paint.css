@@ -1,0 +1,248 @@
+/* =========================================================
+   Canvas_Paint — Browser UI Extension Styles
+   BECSS Policy 8.1 Tri-Color (#FFFFFF, #000000, #DE2626), 0px Radius, Ry = 32px
+   ========================================================= */
+
+.cp-workspace {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: var(--be-ruler) 1fr;
+  grid-template-rows: var(--be-ruler) 1fr;
+  overflow: hidden;
+  background-color: #14141A;
+}
+
+.cp-stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  overflow: hidden;
+  background: repeating-conic-gradient(#1C1C24 0% 25%, #14141A 0% 50%) 50% / 16px 16px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cp-stage--pan {
+  cursor: grab;
+}
+
+.cp-stage--pan.cp-stage--panning {
+  cursor: grabbing;
+}
+
+.cp-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  border: 1px solid var(--be-black);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  background: var(--be-white);
+}
+
+.cp-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.cp-canvas--onion {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  pointer-events: none;
+  filter: hue-rotate(180deg);
+}
+
+.cp-canvas--overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Color Chamber Swatches (0-9) inside Row 2 Tool Options */
+.cp-palette-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border-right: 1px solid #333333;
+  height: 100%;
+}
+
+.cp-swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #666666;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--be-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cp-swatch--active {
+  border: 2px solid var(--be-red);
+  box-shadow: 0 0 0 1px var(--be-white);
+}
+
+.cp-opt-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-right: 1px solid #333333;
+  height: 100%;
+  font-size: 11px;
+  color: var(--be-white);
+  white-space: nowrap;
+}
+
+.cp-opt-label {
+  color: #B3B3B3;
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.cp-opt-select,
+.cp-opt-input {
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid #666666;
+  background: var(--be-black);
+  color: var(--be-white);
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+}
+
+.cp-opt-input--num {
+  width: 54px;
+}
+
+.cp-opt-input--text {
+  width: 140px;
+}
+
+.cp-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid #4D4D4D;
+  background: var(--be-black);
+  color: var(--be-white);
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cp-tool-btn:hover {
+  border-color: var(--be-white);
+}
+
+.cp-tool-btn--active {
+  background: var(--be-red);
+  border-color: var(--be-red);
+  color: var(--be-white);
+}
+
+/* Bottom Animation Timeline Bar (Ry = 32px) */
+.cp-timeline {
+  display: flex;
+  align-items: center;
+  height: var(--be-ry);
+  min-height: var(--be-ry);
+  max-height: var(--be-ry);
+  background: var(--be-black);
+  color: var(--be-white);
+  border-top: 2px solid var(--be-red);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.cp-timeline__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-right: 1px solid #333333;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.cp-timeline__pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  height: 100%;
+}
+
+.cp-frame-pill {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid #4D4D4D;
+  background: #0C0C10;
+  color: var(--be-white);
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cp-frame-pill--active {
+  background: var(--be-red);
+  border-color: var(--be-red);
+  font-weight: 700;
+}
+
+/* Startup & Resize modal fields */
+.cp-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-family: var(--be-font-mono);
+}
+
+.cp-field select,
+.cp-field input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--be-black);
+  background: var(--be-white);
+  color: var(--be-black);
+  font-family: var(--be-font-mono);
+  font-size: 12px;
+}
+
+.cp-toast {
+  position: fixed;
+  right: 14px;
+  bottom: 44px;
+  z-index: 300;
+  padding: 7px 12px;
+  background: var(--be-black);
+  color: var(--be-white);
+  border: 1px solid var(--be-red);
+  font-family: var(--be-font-mono);
+  font-size: 11px;
+  pointer-events: none;
+}

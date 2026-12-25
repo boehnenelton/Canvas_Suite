@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas_Paint — BEJSON Pixel &amp; Animation Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/behtml_base.css">
+  <link rel="stylesheet" href="css/behtml_panels.css">
+  <link rel="stylesheet" href="css/canvas_paint.css">
+</head>
+<body>
+  <div class="be-app" data-be-layout="paint-shell">
+
+    <!-- ROW 0: File / Edit / View / Frames Menu Bar (Ry = 32px) -->
+    <nav class="be-menubar" data-be-row="0" aria-label="Main Menu">
+      <div class="be-menubar__item" data-menu="file">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:new">New Canvas / Animation</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:import">Import Schema (.bejson / .mfdb140)</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-mfdb">Export MFDB-140 Package</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-frame-schema">Export Active Frame Schema (105)</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-png">Export Active Frame PNG</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-gif">Export Animated GIF89a</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-graphics">Export Lib_JS/Graphics 105a Timeline</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-svg">Export SMIL Animated SVG</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:export-stage">Export Sprite Stage HTML</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="edit">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:undo">Undo (Ctrl+Z)</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:redo">Redo (Ctrl+Y)</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:clear">Clear Active Frame</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:resize">Resize Canvas...</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="view">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">View</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:grid">
+            <span>Pixel Grid</span>
+            <span class="be-menubar__check" id="cp-check-grid"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:onion">
+            <span>Onion Skinning</span>
+            <span class="be-menubar__check" id="cp-check-onion"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:schema">
+            <span>Live BEJSON Schema</span>
+            <span class="be-menubar__check" id="cp-check-schema"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:fit">
+            <span>Reset Zoom &amp; Center</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="frames">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Frames</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="frame:copy-next">Copy Current -&gt; Next Frame</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="frame:add-blank">Add Blank Frame</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="frame:delete">Delete Active Frame</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="frame:play">Play / Pause Animation</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__status" id="cp-menubar-status">CANVAS_PAINT // READY</div>
+    </nav>
+
+    <!-- ROW 1: Top Toolbar - Main Tools (Ry = 32px, Horizontally Scrollable) -->
+    <div class="be-toolbar be-toolbar--maintools" data-be-row="1" role="toolbar" aria-label="Main Paint Tools">
+      <div class="be-toolbar__track" id="cp-maintools-track"></div>
+    </div>
+
+    <!-- ROW 2: Bottom Toolbar - Color Chamber (0-9) + Selected Tool Options (Ry = 32px) -->
+    <div class="be-toolbar be-toolbar--options" data-be-row="2" role="toolbar" aria-label="Color Chamber and Tool Options">
+      <div class="be-toolbar__track" id="cp-tooloptions-track"></div>
+    </div>
+
+    <!-- WORKSPACE: Rulers + Crisp Pixel Canvas + Onion Skin + Live Schema Panel -->
+    <main class="cp-workspace" id="cp-workspace" aria-label="Pixel Paint Workspace">
+      <div class="be-ruler-corner" aria-hidden="true">X/Y</div>
+      <div class="be-ruler-x" aria-hidden="true">
+        <canvas class="be-ruler-canvas" id="cp-ruler-x"></canvas>
+      </div>
+      <div class="be-ruler-y" aria-hidden="true">
+        <canvas class="be-ruler-canvas" id="cp-ruler-y"></canvas>
+      </div>
+
+      <div class="cp-stage" id="cp-stage">
+        <div class="cp-viewport" id="cp-viewport">
+          <canvas class="cp-canvas" id="cp-pixel-canvas"></canvas>
+          <canvas class="cp-canvas cp-canvas--onion be-hidden" id="cp-onion-canvas"></canvas>
+          <canvas class="cp-canvas cp-canvas--overlay" id="cp-overlay-canvas"></canvas>
+        </div>
+
+        <div class="be-zoom-overlay" id="cp-zoom-overlay" aria-label="Zoom Controls">
+          <button type="button" class="be-zoom-overlay__btn" id="cp-zoom-in" title="Zoom In">+</button>
+          <button type="button" class="be-zoom-overlay__btn" id="cp-zoom-out" title="Zoom Out">&minus;</button>
+        </div>
+        <div class="be-coords-hud" id="cp-coords-hud">X: 0  Y: 0  VAL: 0  ZOOM: 4x</div>
+      </div>
+
+      <!-- OVERLAY PANEL: Live BEJSON Schema -->
+      <section class="be-overlay-panel be-overlay-panel--schema be-hidden" id="cp-panel-schema" aria-label="Live BEJSON Schema">
+        <header class="be-panel__header">
+          <div class="be-panel__title-group">
+            <span class="be-panel__title">Live BEJSON Schema</span>
+          </div>
+          <button type="button" class="be-panel__close" id="cp-panel-schema-close" aria-label="Close">&times;</button>
+        </header>
+        <div class="be-panel__subbar" role="tablist">
+          <button type="button" class="be-panel__tab be-panel__tab--active" role="tab" data-schema-tab="frame">Frame 105</button>
+          <button type="button" class="be-panel__tab" role="tab" data-schema-tab="mfdb">MFDB-140</button>
+          <button type="button" class="be-panel__tab" role="tab" data-schema-tab="graphics">Graphics 105a</button>
+        </div>
+        <div class="be-panel__body">
+          <pre class="be-schema-pre" id="cp-schema-pre"></pre>
+        </div>
+        <footer class="be-panel__footer">
+          <span class="be-schema-valid" id="cp-schema-status">VALID BEJSON</span>
+          <div class="be-panel__actions">
+            <button type="button" class="be-btn-mini" id="cp-schema-copy">Copy</button>
+            <button type="button" class="be-btn-mini be-btn-mini--accent" id="cp-schema-download">Export</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- BOTTOM ROW: Animation Timeline Strip (Ry = 32px) -->
+    <footer class="cp-timeline" id="cp-timeline" aria-label="Animation Timeline">
+      <div class="cp-timeline__controls">
+        <button type="button" class="cp-tool-btn" id="cp-tl-play">PLAY</button>
+        <button type="button" class="cp-tool-btn" id="cp-tl-prev">&lt;</button>
+        <button type="button" class="cp-tool-btn" id="cp-tl-next">&gt;</button>
+        <button type="button" class="cp-tool-btn cp-tool-btn--active" id="cp-tl-copy-next" title="Copy current frame to next and keep painting">COPY-&gt;NEXT</button>
+        <button type="button" class="cp-tool-btn" id="cp-tl-add-blank">+BLANK</button>
+        <button type="button" class="cp-tool-btn" id="cp-tl-del">DEL</button>
+        <button type="button" class="cp-tool-btn" id="cp-tl-onion">ONION</button>
+        <span class="cp-opt-label">MS:</span>
+        <input type="number" class="cp-opt-input cp-opt-input--num" id="cp-tl-delay" min="10" max="600000" step="10" value="100" aria-label="Frame Delay ms">
+      </div>
+      <div class="cp-timeline__pills" id="cp-tl-pills"></div>
+    </footer>
+
+  </div>
+
+  <!-- STARTUP / NEW CANVAS MODAL -->
+  <div class="be-startup-gate" id="cp-startup-gate" role="dialog" aria-modal="true" aria-labelledby="cp-startup-title">
+    <div class="be-startup-card">
+      <header class="be-startup-card__header">
+        <span id="cp-startup-title">Canvas_Paint</span>
+        <span class="be-startup-card__tag">BEJSON 105 / MFDB-140</span>
+      </header>
+
+      <div class="be-startup-card__section">
+        <h2 class="be-startup-card__heading">Create New Pixel Canvas / Animation</h2>
+        <p class="be-startup-card__desc">Every pixel is an integer <code>0-9</code> stored at <code>Values[y][x]</code> (Y = Record, X = Column). Supports single-frame and multi-frame animations.</p>
+        <div class="cp-modal-grid">
+          <label class="cp-field">Project Name
+            <input type="text" id="cp-new-name" value="untitled_paint">
+          </label>
+          <label class="cp-field">Size Preset
+            <select id="cp-new-preset"></select>
+          </label>
+          <label class="cp-field">Width (px)
+            <input type="number" id="cp-new-width" min="1" max="1024" value="64">
+          </label>
+          <label class="cp-field">Height (px)
+            <input type="number" id="cp-new-height" min="1" max="1024" value="64">
+          </label>
+          <label class="cp-field">Default Frame Delay (ms)
+            <input type="number" id="cp-new-delay" min="10" max="600000" value="120">
+          </label>
+          <label class="cp-field">Background Color (0-9)
+            <select id="cp-new-bg"></select>
+          </label>
+        </div>
+        <div class="be-startup-form-row">
+          <button type="button" class="be-btn-primary" id="cp-startup-create">Create Canvas</button>
+          <button type="button" class="be-btn-secondary be-hidden" id="cp-startup-cancel">Cancel</button>
+        </div>
+      </div>
+
+      <div class="be-startup-card__section">
+        <h2 class="be-startup-card__heading">Import Schema-Based Image / Animation</h2>
+        <p class="be-startup-card__desc">Load a <code>.mfdb140.bejson</code>, <code>.anim.mfdb140.bejson</code>, or standalone BEJSON 105 pixel schema (no raster import).</p>
+        <div class="be-startup-form-row">
+          <button type="button" class="be-btn-secondary" id="cp-startup-import">Import Schema File</button>
+        </div>
+        <div class="be-startup-error be-hidden" id="cp-startup-error" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for schema-only import -->
+  <input type="file" id="cp-file-input" class="be-hidden" accept=".bejson,.json">
+  <div class="cp-toast be-hidden" id="cp-toast" role="status"></div>
+
+  <!-- =========================================================
+       SHARED ROOT CANVAS CORE (Single Release 320 / BEJSON 105 Core)
+       ========================================================= -->
+  <script src="../../core/bejson_core_bundle.js"></script>
+  <script src="../../core/lib_bejson_canvas_core.js"></script>
+  <script src="../../core/canvas_core_launcher.js"></script>
+  <script src="config/canvas_core_config.js"></script>
+
+  <!-- =========================================================
+       CANVAS_PAINT UMD ENGINE MODULES
+       ========================================================= -->
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_schemas.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_validator.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_brushes.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_font.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_png.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_gif.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_core.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_anim.js"></script>
+  <script src="lib/Canvas_Paint/lib_bejson_Canvas_Paint_graphics_bridge.js"></script>
+
+  <!-- CANVAS_PAINT BROWSER UI CONTROLLER -->
+  <script src="js/paint_ui.js"></script>
+</body>
+</html>

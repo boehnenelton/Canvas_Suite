@@ -927,6 +927,22 @@ function main() {
       return;
     }
 
+    if (cmd === 'render-html') {
+      const renderCliPath = path.join(__dirname, 'diagrammer_render_cli.js');
+      const { execFileSync } = require('child_process');
+      const inputFile = flags.file ? path.resolve(flags.file) : chamber.active_file;
+      if (!inputFile) throw new Error('render-html requires --file <path> or an active chamber file');
+      if (!flags.out) throw new Error('render-html requires --out <path>');
+      const outPath = path.resolve(flags.out);
+      const fwdArgs = [renderCliPath, inputFile, '--out', outPath];
+      if (flags.fragment) fwdArgs.push('--fragment');
+      if (flags.theme) fwdArgs.push('--theme', String(flags.theme));
+      if (flags.title) fwdArgs.push('--title', String(flags.title));
+      execFileSync(process.execPath, fwdArgs, { encoding: 'utf8' });
+      process.stdout.write(clamp49(`[✓] RENDERED HTML: ${path.basename(outPath)}`) + '\n');
+      return;
+    }
+
     throw new Error(`unknown command: ${argv[0]}`);
   } catch (err) {
     process.stderr.write(clamp49(`[X] ${String(err.message || err).toLowerCase()}`) + '\n');

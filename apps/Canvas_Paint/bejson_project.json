@@ -1,0 +1,94 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Session_Id": "c348f852-f1ed-4be9-9a10-202612250001",
+  "Project_Name": "Canvas_Paint",
+  "Project_Modified_Date": "2026-12-25",
+  "Project_Description": "BEJSON 105 / MFDB-140 Raster Paint Tool, Animation CLI, and Browser Studio built on shared Canvas_Suite Release 320 Core.",
+  "Schema_Version": "1.8.0",
+  "Project_Version": "1.1.0",
+  "Package_Version": 7,
+  "Project_GUID": "GUID_PLACEHOLDER",
+  "Versioned_UUID": "3f9a1c72-84b5-4d1e-b920-6c4e7a112d07",
+  "Is_Registered": false,
+  "Type": "app",
+  "Status": "Active",
+  "Project_Type": "Standalone_Tool",
+  "Records_Type": [
+    "RootPackage"
+  ],
+  "Fields": [
+    {
+      "name": "Project_Name",
+      "type": "string",
+      "field_uuid": "77777777-0001-4000-8000-000000000205"
+    },
+    {
+      "name": "Project_Version",
+      "type": "string",
+      "field_uuid": "77777777-0002-4000-8000-000000000205"
+    },
+    {
+      "name": "Package_Version",
+      "type": "string",
+      "field_uuid": "77777777-0003-4000-8000-000000000205"
+    },
+    {
+      "name": "Project_Root_Path",
+      "type": "string",
+      "field_uuid": "77777777-0004-4000-8000-000000000205"
+    },
+    {
+      "name": "Project_GUID",
+      "type": "string",
+      "field_uuid": "77777777-0005-4000-8000-000000000205"
+    },
+    {
+      "name": "Versioned_UUID",
+      "type": "string",
+      "field_uuid": "77777777-0006-4000-8000-000000000205"
+    },
+    {
+      "name": "Session_Id",
+      "type": "string",
+      "field_uuid": "77777777-0007-4000-8000-000000000205"
+    },
+    {
+      "name": "Author",
+      "type": "string",
+      "field_uuid": "77777777-0008-4000-8000-000000000205"
+    },
+    {
+      "name": "Description",
+      "type": "string",
+      "field_uuid": "77777777-0009-4000-8000-000000000205"
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "field_uuid": "77777777-000a-4000-8000-000000000205"
+    },
+    {
+      "name": "License",
+      "type": "string",
+      "field_uuid": "77777777-000b-4000-8000-000000000205"
+    }
+  ],
+  "Values": [
+    [
+      "88888888-0001-4000-8000-000000000205",
+      "Canvas_Paint",
+      "1.1.0",
+      "7",
+      "/storage/emulated/0/Admin/Dev/Repos/Canvas_Suite/apps/Canvas_Paint",
+      "GUID_PLACEHOLDER",
+      "3f9a1c72-84b5-4d1e-b920-6c4e7a112d07",
+      "c348f852-f1ed-4be9-9a10-202612250001",
+      "Elton Boehnen \u00b7 boehnenelton2024@gmail.com \u00b7 boehnenelton2024.pages.dev \u00b7 github.com/boehnenelton",
+      "BEJSON 105 / MFDB-140 Raster Paint Tool, Animation CLI, and Browser Studio built on shared Canvas_Suite Release 320 Core",
+      "app",
+      "PolyForm-Noncommercial-1.0.0"
+    ]
+  ]
+}

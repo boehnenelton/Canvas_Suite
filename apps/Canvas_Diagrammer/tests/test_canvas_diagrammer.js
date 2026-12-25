@@ -114,7 +114,7 @@ console.log('✓ Core MFDB-132 write/validate/load round-trip passed.');
 // 5. CLI Integration Test (preserving existing .canvas_chamber.json)
 const chamberPath = path.resolve(__dirname, '../.canvas_chamber.json');
 const prevChamber = fs.existsSync(chamberPath) ? fs.readFileSync(chamberPath, 'utf8') : null;
-const cliFile = path.join(os.tmpdir(), `cd_cli_${process.pid}.mfdb132.bejson`);
+const cliFile = path.join(os.tmpdir(), `cd_cli_${process.pid}.mfdb140.bejson`);
 const cliPath = path.resolve(__dirname, '../lib/Canvas_Diagrammer/diagrammer_cli.js');
 try {
   execFileSync('node', [cliPath, 'New-File', cliFile, '--name', 'cli_verify', '--mode', 'complex', '--theme', 'dark'], { encoding: 'utf8' });
@@ -126,7 +126,7 @@ try {
   assert.ok(objOut.includes('SHAPE #1'));
   assert.ok(objOut.includes('LINE  #1'));
   const valOut = execFileSync('node', [cliPath, 'Validate'], { encoding: 'utf8' });
-  assert.ok(valOut.includes('VALID MFDB-132 DIAGRAM'));
+  assert.ok(valOut.includes('VALID mfdb140 DIAGRAM'));
 } finally {
   if (fs.existsSync(cliFile)) fs.unlinkSync(cliFile);
   if (prevChamber !== null) fs.writeFileSync(chamberPath, prevChamber, 'utf8');
@@ -181,17 +181,21 @@ assert.strictEqual(hLine.entityName, 'line_001');
 assert.strictEqual(hLine.objectType, 'line');
 assert.strictEqual(hLine.type, 'line');
 assert.ok(Number.isFinite(hLine.cx) && Number.isFinite(hLine.cy));
+const bejsonCore = require('../../../core/bejson_core_bundle.js');
 const liveEntitiesDoc = hardStore.buildLiveEntitiesSchema();
 assert.strictEqual(liveEntitiesDoc.Format, 'BEJSON');
-assert.strictEqual(liveEntitiesDoc.Format_Version, '104a');
+assert.strictEqual(liveEntitiesDoc.Format_Version, '105a');
 assert.strictEqual(liveEntitiesDoc.Schema_Name, 'DiagramObjectEntities');
 assert.strictEqual(liveEntitiesDoc.Values.length, 3);
-assert.ok(liveEntitiesDoc.Values.some(function (r) { return r[0] === 'line' && r[1] === 'line_001'; }));
+const entMap = bejsonCore.bejson_core_get_field_map(liveEntitiesDoc);
+const typeIdx = entMap.object_type !== undefined ? entMap.object_type : 1;
+const nameIdx = entMap.entity_name !== undefined ? entMap.entity_name : 2;
+assert.ok(liveEntitiesDoc.Values.some(function (r) { return r[typeIdx] === 'line' && r[nameIdx] === 'line_001'; }));
 
 // CLI Undo / Redo / Auto-Reanchor
 const histPath = path.resolve(__dirname, '../.canvas_chamber_history.json');
 const prevHist = fs.existsSync(histPath) ? fs.readFileSync(histPath, 'utf8') : null;
-const cliFile2 = path.join(os.tmpdir(), `cd_cli_hard_${process.pid}.mfdb132.bejson`);
+const cliFile2 = path.join(os.tmpdir(), `cd_cli_hard_${process.pid}.mfdb140.bejson`);
 try {
   execFileSync('node', [cliPath, 'New-File', cliFile2, '--name', 'cli_hard', '--mode', 'complex', '--theme', 'dark'], { encoding: 'utf8' });
   execFileSync('node', [cliPath, 'Shape-Add', 'square', '--x', '120', '--y', '120', '--label', 'S1'], { encoding: 'utf8' });

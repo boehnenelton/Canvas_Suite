@@ -18,7 +18,7 @@ const root = path.resolve(__dirname, '..');
 const renderCli = path.join(root, 'lib', 'Canvas_Diagrammer', 'diagrammer_render_cli.js');
 const mainCli = path.join(root, 'lib', 'Canvas_Diagrammer', 'diagrammer_cli.js');
 const Renderer = require(path.join(root, 'lib', 'Canvas_Diagrammer', 'lib_bejson_Canvas_Diagrammer_renderer.js'));
-const sampleSchema = path.join(root, 'dev', 'core_validator_imports.mfdb132.bejson');
+const sampleSchema = path.join(root, 'dev', 'core_validator_imports.mfdb140.bejson');
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdiag_render_test_'));
 
