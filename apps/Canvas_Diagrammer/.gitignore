@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+*.lock
+data/temp/
+.server.pid
+.canvas_chamber.json
+tests/temp_*

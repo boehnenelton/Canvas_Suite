@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Diagrammer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/behtml_base.css">
+  <link rel="stylesheet" href="css/behtml_panels.css">
+</head>
+<body data-theme="dark">
+  <div class="be-app" data-be-layout="diagram-shell">
+
+    <!-- ROW 0: File / Edit / View / Tools / Apps Menu Bar (Ry = 32px, Layer 0) -->
+    <nav class="be-menubar" data-be-row="0" aria-label="Main Menu">
+      <div class="be-menubar__item" data-menu="file">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:new">New Diagram</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:open">Import MFDB-140</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="file:save">Export MFDB-140</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="edit">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:undo">Undo</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:redo">Redo</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:properties">Properties</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="edit:delete">Delete Selected</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="view">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">View</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:grid">
+            <span>Toggle 8-Lane Grid</span>
+            <span class="be-menubar__check" id="be-check-grid"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:snap">
+            <span>Snap to Grid</span>
+            <span class="be-menubar__check" id="be-check-snap"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:territories">
+            <span>Territories (Inverted)</span>
+            <span class="be-menubar__check" id="be-check-territories"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:zoom">
+            <span>Show Zoom</span>
+            <span class="be-menubar__check" id="be-check-zoom"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:auto-anchor">
+            <span>Auto-Anchor (Complex)</span>
+            <span class="be-menubar__check" id="be-check-auto-anchor"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:objects">
+            <span>View Objects</span>
+            <span class="be-menubar__check" id="be-check-objects"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:schema">
+            <span>View Schema</span>
+            <span class="be-menubar__check" id="be-check-schema"></span>
+          </button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="view:screenshot">
+            <span>Take Screenshot</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="tools">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Tools</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="selector">Selector</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="shape">Shape</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="paint">Paint</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="line">Line</button>
+          <button type="button" class="be-menubar__option" role="menuitem" data-select-tool="territory" id="be-menu-tool-territory">Territory</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__item" data-menu="apps">
+        <button type="button" class="be-menubar__trigger" aria-haspopup="true" aria-expanded="false">Apps</button>
+        <div class="be-menubar__dropdown" role="menu">
+          <button type="button" class="be-menubar__option" role="menuitem" data-action="apps:diagram">Diagrammer</button>
+        </div>
+      </div>
+
+      <div class="be-menubar__status" id="be-menubar-status">NO FILE LOADED</div>
+    </nav>
+
+    <!-- ROW 1: Top Toolbar - Main Tools (Ry = 32px, Layer 0) -->
+    <div class="be-toolbar be-toolbar--maintools" data-be-row="1" role="toolbar" aria-label="Main Tools">
+      <div class="be-toolbar__track" id="be-maintools-track"></div>
+    </div>
+
+    <!-- ROW 2: Bottom Toolbar - Selected Tool Options (Ry = 32px, Layer 0) -->
+    <div class="be-toolbar be-toolbar--options" data-be-row="2" role="toolbar" aria-label="Selected Tool Options">
+      <div class="be-toolbar__track" id="be-tooloptions-track"></div>
+    </div>
+
+    <!-- WORKSPACE: Rulers + Canvas + Layer 3 Lines + Layer 4 Shapes + Overlay Panels -->
+    <main class="be-workspace" id="be-workspace" aria-label="Diagram Workspace">
+      <div class="be-ruler-corner" aria-hidden="true">X/Y</div>
+
+      <div class="be-ruler-x" aria-hidden="true">
+        <canvas class="be-ruler-canvas" id="be-ruler-x-canvas"></canvas>
+        <div class="be-ruler-tracker be-ruler-tracker--x" id="be-tracker-x"></div>
+      </div>
+
+      <div class="be-ruler-y" aria-hidden="true">
+        <canvas class="be-ruler-canvas" id="be-ruler-y-canvas"></canvas>
+        <div class="be-ruler-tracker be-ruler-tracker--y" id="be-tracker-y"></div>
+      </div>
+
+      <div class="be-canvas-stage" id="be-canvas-stage">
+        <canvas class="be-base-grid" id="be-base-grid"></canvas>
+        <!-- Layer 1 (Territories): Inverted-Theme Spatial Grouping Regions -->
+        <svg class="be-territory-layer" id="be-territory-layer" aria-label="Diagram Territories"></svg>
+        <!-- Layer 3 (z=96): Connector Lines behind shapes -->
+        <svg class="be-connector-layer" id="be-connector-layer" aria-label="Connector Lines">
+          <defs>
+            <marker id="cd-arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DE2626"/>
+            </marker>
+            <marker id="cd-arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 10 1 L 0 5 L 10 9 z" fill="#DE2626"/>
+            </marker>
+          </defs>
+        </svg>
+        <!-- Layer 4 (z=128): Shapes & Anchors -->
+        <div class="be-object-layer" id="be-object-layer"></div>
+        <!-- Territory Quick Controls (center-pinned resize & delete) -->
+        <div class="be-territory-toolbar be-hidden" id="be-territory-toolbar" role="toolbar" aria-label="Territory Quick Actions">
+          <button type="button" class="be-sel-btn be-sel-btn--move" data-terr-action="move" title="Drag to Move Territory">&#10019; Move</button>
+          <button type="button" class="be-sel-btn" data-terr-action="shrink" title="Shrink Territory">-32px</button>
+          <button type="button" class="be-sel-btn" data-terr-action="grow" title="Grow Territory">+32px</button>
+          <button type="button" class="be-sel-btn" data-terr-action="rename" title="Rename Territory">Label</button>
+          <button type="button" class="be-sel-btn be-sel-btn--danger" data-terr-action="delete" title="Delete Territory">Del</button>
+        </div>
+        <!-- Compact Selection Toolbar above selected shape -->
+        <div class="be-selection-toolbar be-hidden" id="be-selection-toolbar" role="toolbar" aria-label="Shape Quick Actions">
+          <button type="button" class="be-sel-btn" data-sel-action="move">Move</button>
+          <button type="button" class="be-sel-btn" data-sel-action="lock">Lock</button>
+          <button type="button" class="be-sel-btn" data-sel-action="quick-label">Label</button>
+          <button type="button" class="be-sel-btn" data-sel-action="connect">Line</button>
+          <button type="button" class="be-sel-btn" data-sel-action="props">Edit</button>
+          <button type="button" class="be-sel-btn" data-sel-action="flip-flow">Flip</button>
+          <button type="button" class="be-sel-btn be-sel-btn--danger" data-sel-action="delete">Del</button>
+        </div>
+        <div class="be-zoom-overlay be-hidden" id="be-zoom-overlay" aria-label="Zoom Controls">
+          <button type="button" class="be-zoom-overlay__btn" id="be-zoom-in-btn" title="Zoom In" aria-label="Zoom In">+</button>
+          <button type="button" class="be-zoom-overlay__btn" id="be-zoom-out-btn" title="Zoom Out" aria-label="Zoom Out">&minus;</button>
+        </div>
+        <div class="be-coords-hud" id="be-coords-hud">X: 0  Y: 0</div>
+      </div>
+
+      <!-- OVERLAY PANEL: View Objects -->
+      <section class="be-overlay-panel be-overlay-panel--objects be-hidden" id="be-panel-objects" aria-label="Objects Panel">
+        <header class="be-panel__header">
+          <div class="be-panel__title-group">
+            <span class="be-panel__title">Objects</span>
+            <span class="be-panel__badge" id="be-objects-count">0</span>
+          </div>
+          <button type="button" class="be-panel__close" id="be-panel-objects-close" aria-label="Close Objects Panel">×</button>
+        </header>
+        <div class="be-panel__body">
+          <ul class="be-objects-list" id="be-objects-list"></ul>
+          <div class="be-panel__empty" id="be-objects-empty">No objects on canvas.</div>
+        </div>
+        <footer class="be-panel__footer">
+          <span>MFDB ENTITIES</span>
+          <span>LONG-PRESS SHAPE FOR PROPS</span>
+        </footer>
+      </section>
+
+      <!-- OVERLAY PANEL: View Schema (Live BEJSON 105 / MFDB-140) -->
+      <section class="be-overlay-panel be-overlay-panel--schema be-hidden" id="be-panel-schema" aria-label="Live Schema Panel">
+        <header class="be-panel__header">
+          <div class="be-panel__title-group">
+            <span class="be-panel__title">Live BEJSON Schema</span>
+          </div>
+          <button type="button" class="be-panel__close" id="be-panel-schema-close" aria-label="Close Schema Panel">×</button>
+        </header>
+        <div class="be-panel__subbar" role="tablist">
+          <button type="button" class="be-panel__tab be-panel__tab--active" role="tab" data-schema-tab="mfdb140">MFDB-140</button>
+          <button type="button" class="be-panel__tab" role="tab" data-schema-tab="manifest">Manifest 104a</button>
+          <button type="button" class="be-panel__tab" role="tab" data-schema-tab="positions">Entities</button>
+        </div>
+        <div class="be-panel__body">
+          <pre class="be-schema-pre" id="be-schema-pre"></pre>
+        </div>
+        <footer class="be-panel__footer">
+          <span class="be-schema-valid" id="be-schema-valid">VALID MFDB-140</span>
+          <div class="be-panel__actions">
+            <button type="button" class="be-btn-mini" id="be-schema-copy">Copy</button>
+            <button type="button" class="be-btn-mini be-btn-mini--accent" id="be-schema-export">Export</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- STARTUP FILE GATE MODAL (Layer 5) -->
+  <div class="be-startup-gate" id="be-startup-gate" role="dialog" aria-modal="true" aria-labelledby="be-startup-title">
+    <div class="be-startup-card">
+      <header class="be-startup-card__header">
+        <span id="be-startup-title">Canvas Diagrammer</span>
+        <span class="be-startup-card__tag">MFDB-140</span>
+      </header>
+
+      <div class="be-startup-card__section">
+        <h2 class="be-startup-card__heading">Create New Diagram</h2>
+        <p class="be-startup-card__desc">Initialize a new MFDB-140 diagram. Shapes, lines, and territories are tracked as BEJSON 105 MFDB entities.</p>
+        <div class="be-startup-form-row">
+          <input type="text" class="be-input" id="be-startup-dbname" value="untitled_diagram" placeholder="diagram_name" aria-label="Diagram Name">
+        </div>
+        <div class="be-startup-form-row">
+          <select class="be-input" id="be-startup-anchormode" aria-label="Anchor Mode">
+            <option value="simple">Simple (1 Anchor)</option>
+            <option value="complex">Complex (4: N/W/S/E)</option>
+          </select>
+          <select class="be-input" id="be-startup-theme" aria-label="Theme">
+            <option value="dark">Dark Theme</option>
+            <option value="light">Light Theme</option>
+          </select>
+        </div>
+        <div class="be-startup-form-row">
+          <select class="be-input" id="be-startup-canvasmode" aria-label="Canvas Mode">
+            <option value="1">Single Canvas (Scaled)</option>
+            <option value="2">4 Canvases (2x2 Paged)</option>
+            <option value="0">Legacy (Viewport-Bound)</option>
+          </select>
+        </div>
+        <div class="be-startup-form-row">
+          <button type="button" class="be-btn-primary" id="be-startup-create" style="width: 100%;">Create New</button>
+        </div>
+      </div>
+
+      <div class="be-startup-card__section">
+        <h2 class="be-startup-card__heading">Import MFDB-140 File</h2>
+        <p class="be-startup-card__desc">Load an existing single-file <code>.mfdb140.bejson</code> diagram package.</p>
+        <div class="be-startup-form-row">
+          <button type="button" class="be-btn-secondary" id="be-startup-import">Import .mfdb140.bejson</button>
+          <button type="button" class="be-btn-secondary be-hidden" id="be-startup-cancel">Cancel</button>
+        </div>
+        <div class="be-startup-error be-hidden" id="be-startup-error" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER 5 DIALOG: Canvas Properties (Edit > Properties) -->
+  <div class="be-dialog-backdrop be-hidden" id="be-dialog-canvas-props" role="dialog" aria-modal="true" aria-label="Canvas Properties">
+    <div class="be-startup-card">
+      <header class="be-startup-card__header">
+        <span>Diagram Properties</span>
+        <button type="button" class="be-panel__close" id="be-canvas-props-close" aria-label="Close">×</button>
+      </header>
+      <div class="be-startup-card__section">
+        <label class="be-field-label" for="be-cprops-name">Diagram Name</label>
+        <input type="text" class="be-input" id="be-cprops-name">
+        <label class="be-field-label" for="be-cprops-anchormode">Anchor Mode (Locked)</label>
+        <select class="be-input" id="be-cprops-anchormode" disabled>
+          <option value="simple">Simple (1 Anchor: C)</option>
+          <option value="complex">Complex (4 Anchors: N, W, S, E)</option>
+        </select>
+        <label class="be-field-label" for="be-cprops-theme">Theme</label>
+        <select class="be-input" id="be-cprops-theme">
+          <option value="dark">Dark Theme</option>
+          <option value="light">Light Theme</option>
+        </select>
+        <label class="be-field-label" style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+          <input type="checkbox" id="be-cprops-autoanchor">
+          <span>Auto-Anchor Closest (Complex Mode)</span>
+        </label>
+        <div class="be-startup-form-row" style="margin-top: 12px;">
+          <button type="button" class="be-btn-primary" id="be-cprops-save">Apply</button>
+          <button type="button" class="be-btn-secondary" id="be-cprops-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER 5 DIALOG: Line Flow / Delete (Long-Press or Select Line) -->
+  <div class="be-dialog-backdrop be-hidden" id="be-dialog-line" role="dialog" aria-modal="true" aria-label="Connector Line Options">
+    <div class="be-startup-card">
+      <header class="be-startup-card__header">
+        <span id="be-line-dialog-title">Connector Line</span>
+        <button type="button" class="be-panel__close" id="be-line-dialog-close" aria-label="Close">×</button>
+      </header>
+      <div class="be-startup-card__section">
+        <p class="be-startup-card__desc" id="be-line-dialog-info"></p>
+        <div class="be-startup-form-row">
+          <button type="button" class="be-btn-secondary" data-line-flow="neutral">Neutral</button>
+          <button type="button" class="be-btn-secondary" data-line-flow="directed">Directed</button>
+          <button type="button" class="be-btn-secondary" data-line-flow="duplex">Duplex</button>
+          <button type="button" class="be-btn-primary" id="be-line-dialog-delete">Delete</button>
+        </div>
+        <div class="be-startup-error be-hidden" id="be-line-dialog-error" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER 6 FULL-SCREEN OVERLAY: Shape Properties Panel (Long-Press Shape) -->
+  <section class="be-props-fullscreen be-hidden" id="be-panel-shape-props" role="dialog" aria-modal="true" aria-label="Shape Properties">
+    <header class="be-panel__header">
+      <div class="be-panel__title-group">
+        <span class="be-panel__title" id="be-sprops-title">Shape Properties</span>
+        <span class="be-panel__badge" id="be-sprops-type-badge">square</span>
+      </div>
+      <button type="button" class="be-panel__close" id="be-sprops-close" aria-label="Close Properties Panel">×</button>
+    </header>
+    <div class="be-props-fullscreen__body">
+      <div class="be-props-grid">
+        <label class="be-field-label" for="be-sprops-label">Shape_Label (Max 36 Chars · 3 Lines × 12 Chars)</label>
+        <input type="text" class="be-input" id="be-sprops-label" maxlength="36">
+
+        <label class="be-field-label" for="be-sprops-context">Shape_Context (Schema Entity Notes for AI · Hidden on Canvas)</label>
+        <textarea class="be-input" id="be-sprops-context" rows="3" placeholder="Internal schema notes for AI &amp; consumers (not displayed on node)"></textarea>
+
+        <label class="be-field-label">Shape_Position (cx, cy)</label>
+        <div class="be-startup-form-row">
+          <input type="number" class="be-input" id="be-sprops-x" aria-label="Position X">
+          <input type="number" class="be-input" id="be-sprops-y" aria-label="Position Y">
+        </div>
+
+        <label class="be-field-label">Shape_Color</label>
+        <div class="be-swatch-row" id="be-sprops-swatches"></div>
+
+        <label class="be-field-label">Custom Fields</label>
+        <ul class="be-objects-list" id="be-sprops-fields-list"></ul>
+        <div class="be-startup-form-row">
+          <input type="text" class="be-input" id="be-sprops-new-fname" placeholder="field_name">
+          <select class="be-input" id="be-sprops-new-ftype">
+            <option value="string">string</option>
+            <option value="number">number</option>
+            <option value="integer">integer</option>
+            <option value="boolean">boolean</option>
+          </select>
+          <input type="text" class="be-input" id="be-sprops-new-fval" placeholder="value">
+          <button type="button" class="be-btn-secondary" id="be-sprops-add-field">Add Field</button>
+        </div>
+      </div>
+    </div>
+    <footer class="be-panel__footer">
+      <span id="be-sprops-meta">LAYER 6 PROPERTIES</span>
+      <div class="be-panel__actions">
+        <button type="button" class="be-btn-mini be-btn-mini--accent" id="be-sprops-save">Save &amp; Close</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Hidden file input for MFDB-140 single-file import -->
+  <input type="file" id="be-mfdb-file-input" class="be-hidden" accept=".bejson,.json">
+
+  <!-- CORE JS LIBRARIES (Immutable Release 320 UMD Bundle) -->
+  <script src="../../core/bejson_core_bundle.js"></script>
+
+  <!-- CANVAS CORE BACKEND LIBRARIES (Immutable + Territories Core) -->
+  <script src="../../core/lib_bejson_canvas_core.js"></script>
+  <script src="../../core/lib_bejson_diagrammer_territories.js"></script>
+  <script src="../../core/canvas_core_launcher.js"></script>
+  <script src="config/canvas_core_config.js"></script>
+
+  <!-- CANVAS DIAGRAMMER EXTENSION FAMILY -->
+  <script src="lib/Canvas_Diagrammer/lib_bejson_Canvas_Diagrammer_schemas.js"></script>
+  <script src="lib/Canvas_Diagrammer/lib_bejson_Canvas_Diagrammer_validator.js"></script>
+  <script src="lib/Canvas_Diagrammer/lib_bejson_Canvas_Diagrammer_core.js"></script>
+
+  <!-- FRONTEND UI MODULES -->
+  <script src="js/app_tools.js"></script>
+  <script src="js/app_rulers.js"></script>
+  <script src="js/app_canvas.js"></script>
+  <script src="js/app_panels.js"></script>
+  <script src="js/app_main.js"></script>
+</body>
+</html>

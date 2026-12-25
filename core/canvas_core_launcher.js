@@ -253,7 +253,8 @@
         ['db_name', 'Default_Db_Name', 'str'],
         ['name', 'Default_Db_Name', 'str'],
         ['theme', 'Theme', 'str'],
-        ['anchor_mode', 'Anchor_Mode', 'str']
+        ['anchor_mode', 'Anchor_Mode', 'str'],
+        ['enable_territories', 'Enable_Territories', 'bool']
       ];
       for (let i = 0; i < map.length; i++) {
         const qKey = map[i][0];
@@ -327,7 +328,7 @@
       if (key === 'App_Id') {
         return sanitizeIdentifier(rawVal, appId);
       }
-      if (key === 'Strict_Import' || key === 'Show_Grid' || key === 'Snap_To_Grid' ||
+      if (key === 'Strict_Import' || key === 'Show_Grid' || key === 'Snap_To_Grid' || key === 'Enable_Territories' ||
           key === 'Allow_Query_Overrides' || key === 'Allow_Storage_Overrides' || key === 'Declare_On_Launch') {
         return parseBool(rawVal, null);
       }
@@ -390,6 +391,7 @@
       showGrid: parseBool(merged.Show_Grid, false),
       snapToGrid: parseBool(merged.Snap_To_Grid, false),
       snapSize: parseBoundedInt(merged.Snap_Size, CanvasCore ? CanvasCore.DEFAULT_SNAP_SIZE : 32, 'Snap_Size'),
+      enableTerritories: parseBool(merged.Enable_Territories, false),
       behtmlLanes: parseBoundedInt(merged.Behtml_Lanes, CanvasCore ? CanvasCore.BEHTML_LANES : 8, 'Behtml_Lanes'),
       behtmlRy: parseBoundedInt(merged.Behtml_Ry, CanvasCore ? CanvasCore.BEHTML_RY : 32, 'Behtml_Ry'),
       allowQueryOverrides: allowQuery,
@@ -411,7 +413,7 @@
     const coreKeys = new Set([
       '_record_uuid', 'App_Id', 'Default_Db_Name', 'Canvas_Mode', 'World_Width', 'World_Height',
       'Page_Width', 'Page_Height', 'Page_Cols', 'Page_Rows', 'Strict_Import',
-      'Show_Grid', 'Snap_To_Grid', 'Snap_Size', 'Behtml_Lanes', 'Behtml_Ry',
+      'Show_Grid', 'Snap_To_Grid', 'Snap_Size', 'Enable_Territories', 'Behtml_Lanes', 'Behtml_Ry',
       'Allow_Query_Overrides', 'Allow_Storage_Overrides', 'Declare_On_Launch'
     ]);
     const appDefaults = {};
@@ -488,7 +490,8 @@
       snapToGrid: (st.snapToGrid !== undefined) ? Boolean(st.snapToGrid) : Boolean(cfg.settings.snapToGrid),
       snapSize: (st.snapSize !== undefined) ? st.snapSize : cfg.settings.snapSize,
       behtmlLanes: CanvasCore ? CanvasCore.BEHTML_LANES : (cfg.settings.behtmlLanes || 8),
-      behtmlRy: CanvasCore ? CanvasCore.BEHTML_RY : (cfg.settings.behtmlRy || 32)
+      behtmlRy: CanvasCore ? CanvasCore.BEHTML_RY : (cfg.settings.behtmlRy || 32),
+      enableTerritories: Boolean(cfg.settings.enableTerritories)
     };
 
     const declaration = {
@@ -528,6 +531,7 @@
         'grid=' + (activeCore.showGrid ? 'ON' : 'OFF'),
         'snap=' + (activeCore.snapToGrid ? ('ON@' + activeCore.snapSize + 'px') : 'OFF'),
         'strictImport=' + (activeCore.strictImport ? 'ON' : 'OFF'),
+        'territories=' + (activeCore.enableTerritories ? 'ON' : 'OFF'),
         'source=' + declaration.configSource
       ].join(' | ');
       console.info(summary);

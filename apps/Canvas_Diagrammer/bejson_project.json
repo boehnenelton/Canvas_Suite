@@ -1,0 +1,95 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Session_Id": "de776964-50ea-4a77-9f47-3a9213c2d7e6",
+  "Project_Name": "Canvas_Diagrammer",
+  "Project_Modified_Date": "2026-12-08",
+  "Project_Description": "BEJSON Canvas Diagrammer \u2014 Pure Vanilla JS Diagramming App & Loaded-Chamber Node CLI built on Canvas Core Framework.",
+  "Schema_Version": "1.8.0",
+  "Project_Version": "1.0.3",
+  "Package_Version": 113,
+  "Project_GUID": "GUID_PLACEHOLDER",
+  "Versioned_UUID": "eb5415cf-da64-4205-aeaa-30d010c699a3",
+  "Is_Registered": false,
+  "Type": "app",
+  "Status": "Active",
+  "Project_Type": "Standalone_Tool",
+  "Records_Type": [
+    "RootPackage"
+  ],
+  "Fields": [
+    {
+      "name": "Project_Name",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0001-4000-8000-000000000001"
+    },
+    {
+      "name": "Project_Version",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0002-4000-8000-000000000001"
+    },
+    {
+      "name": "Package_Version",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0003-4000-8000-000000000001"
+    },
+    {
+      "name": "Project_Root_Path",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0004-4000-8000-000000000001"
+    },
+    {
+      "name": "Project_GUID",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0005-4000-8000-000000000001"
+    },
+    {
+      "name": "Versioned_UUID",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0006-4000-8000-000000000001"
+    },
+    {
+      "name": "Session_Id",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0007-4000-8000-000000000001"
+    },
+    {
+      "name": "Author",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0008-4000-8000-000000000001"
+    },
+    {
+      "name": "Description",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-0009-4000-8000-000000000001"
+    },
+    {
+      "name": "Type",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-000a-4000-8000-000000000001"
+    },
+    {
+      "name": "License",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-000b-4000-8000-000000000001"
+    }
+  ],
+  "Values": [
+    [
+      "b1c2d3e4-0001-4000-8000-000000000001",
+      "Canvas_Diagrammer",
+      "1.0.3",
+      "113",
+      "/storage/emulated/0/Admin/Dev/Repos/Canvas_Diagrammer",
+      "GUID_PLACEHOLDER",
+      "eb5415cf-da64-4205-aeaa-30d010c699a3",
+      "de776964-50ea-4a77-9f47-3a9213c2d7e6",
+      "Elton Boehnen \u00b7 boehnenelton2024@gmail.com \u00b7 boehnenelton2024.pages.dev \u00b7 github.com/boehnenelton",
+      "BEJSON Canvas Diagrammer \u2014 Pure Vanilla JS Diagramming App & Loaded-Chamber Node CLI built on Canvas Core Framework",
+      "app",
+      "PolyForm-Noncommercial-1.0.0"
+    ]
+  ],
+  "Release_Version": 320
+}
