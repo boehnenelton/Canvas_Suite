@@ -1,0 +1,42 @@
+# Standard Project .gitignore (POL_08_24A)
+# Author: Elton Boehnen - License: PolyForm Noncommercial 1.0.0
+
+# Python & Node Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+build/
+
+# Runtime, Temp, Lock & App State Files
+.DS_Store
+.nomedia
+*.lock
+*.tmp
+data/temp/
+.canvas_paint_*.json
+
+# Logs & Development Documents (POL_08_24A)
+*.log
+*.log.*
+logs/
+dev/
+
+# Agent Context & Non-README/LICENSE Markdown (POL_08_24A)
+*.md
+*.MD
+!README.md
+!README.MD
+!LICENSE
+!LICENSE.md
+!LICENSE.MD
+AGENTS.md
+AGENTS.MD
+GEMINI.md
+GEMINI.MD
+CLAUDE.md
+CLAUDE.MD
