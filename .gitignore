@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-*.pyo
-.pytest_cache/
-.DS_Store
-*.lock
-*.tmp
-node_modules/
-data/temp/
